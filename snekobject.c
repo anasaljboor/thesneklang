@@ -3,7 +3,19 @@
 #include <string.h>
 
 snek_object_t *new_snek_array(size_t size) {
-  
+  snek_object_t * obj = malloc(sizeof(snek_object_t));
+  if (obj == NULL){
+    return NULL ;
+  }
+  snek_object_t ** arr_obj = calloc( sizeof(snek_object_t *),size);
+  if (arr_obj == NULL){
+    free(obj);
+    return NULL ;
+  }
+  obj->kind = ARRAY;
+  snek_array_t snek_arr = {size,arr_obj};
+  obj->data.v_array = snek_arr;
+  return obj;
 }
 
 
@@ -65,4 +77,3 @@ snek_object_t *new_snek_string(char *value) {
   obj->data.v_string = dst;
   return obj;
 }
-
